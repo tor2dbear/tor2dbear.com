@@ -24,6 +24,30 @@
       "blurb": "A digital drawing machine after Tinguely — infinitely many works, never anything new.",
       "color": "#a78bfa",
       "stack": "Canvas · Cloudflare Worker · D1 + R2 · Stripe"
+    },
+    {
+      "name": "Margin",
+      "url": "https://margin.tor2dbear.com",
+      "repo": "https://github.com/tor2dbear/margin",
+      "blurb": "A calm RSS reader — a timeline that keeps your place, no account, everything stays in your browser.",
+      "color": "#a8643f",
+      "stack": "Vanilla JS · IndexedDB · Cloudflare Worker · D1 + KV"
+    },
+    {
+      "name": "Etapp",
+      "url": "https://etapp.tor2dbear.com",
+      "repo": "https://github.com/tor2dbear/etapp",
+      "blurb": "Roadmap as code — plain-markdown plans in each repo, gathered into one board.",
+      "color": "#4a8580",
+      "stack": "Vanilla JS · Cloudflare Worker"
+    },
+    {
+      "name": "frames",
+      "url": "https://frames.tor2dbear.com",
+      "repo": "https://github.com/tor2dbear/frames",
+      "blurb": "Device frames as one web component — a phone and a window around a screenshot or a live page.",
+      "color": "#6b7a8f",
+      "stack": "Web component · Playwright · Cloudflare Worker"
     }
   ],
   "links": {
