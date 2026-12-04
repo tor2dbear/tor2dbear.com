@@ -29,7 +29,7 @@
       "name": "Margin",
       "url": "https://margin.tor2dbear.com",
       "repo": "https://github.com/tor2dbear/margin",
-      "blurb": "A calm RSS reader — a timeline that keeps your place, no account, everything stays in your browser.",
+      "blurb": "A small RSS reader with a few ideas of its own. No account — everything stays in your browser.",
       "color": "#a8643f",
       "stack": "Vanilla JS · IndexedDB · Cloudflare Worker · D1 + KV"
     },
