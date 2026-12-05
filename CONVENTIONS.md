@@ -11,5 +11,4 @@ and each project carries a vendored copy in `.shared/`. Where each section of th
 | Repo hygiene, Adding a project | [`rules/new-project.md`](https://github.com/tor2dbear/shared/blob/main/rules/new-project.md) |
 | Roadmap | [`rules/roadmap.md`](https://github.com/tor2dbear/shared/blob/main/rules/roadmap.md) |
 
-`starter/` and `scripts/new-project` still live in this repo; they move to tor2dbear/shared in a
-later release.
+`starter/` and `scripts/new-project` moved to tor2dbear/shared too.

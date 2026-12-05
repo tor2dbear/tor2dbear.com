@@ -3,7 +3,6 @@
 # check — the merge gate, runnable by hand.
 #
 #   ./scripts/check              fast checks (a second or two)
-#   ./scripts/check --starter    also scaffold a throwaway project and build it
 #
 # There is no build step here, so nothing else would notice a malformed
 # projects.json (the front page fetches it at runtime and silently degrades) or a
@@ -26,8 +25,6 @@ ok()   { printf '  %s✓%s %s\n' "$GRN" "$R" "$*"; }
 bad()  { printf '  %s✗%s %s\n' "$RED" "$R" "$*"; FAILED=1; }
 head_() { printf '\n%s%s%s\n' "$B" "$*" "$R"; }
 
-WITH_STARTER=false
-[[ "${1:-}" == "--starter" ]] && WITH_STARTER=true
 
 # ------------------------------------------------------------- projects.json --
 
@@ -131,7 +128,7 @@ for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     pucks.push(path.join(dir, e.name, "README.md"));
 }
 
-const STATUSES = ["inbox", "now", "next", "later", "done"];
+const STATUSES = ["inbox", "now", "next", "later", "done", "cancelled"];
 const errs = [];
 
 for (const file of pucks) {
@@ -176,42 +173,6 @@ for f in scripts/*; do
   if bash -n "$f" 2>/dev/null; then ok "$f parses"; else bad "$f has a syntax error"; bash -n "$f" || true; fi
   [[ -x "$f" ]] || bad "$f is not executable"
 done
-
-# ------------------------------------------------------------------ starter --
-
-if $WITH_STARTER; then
-  head_ "starter/ (via new-project)"
-  tmp="$(mktemp -d)"
-  trap 'rm -rf "$tmp"' EXIT
-  # Exercising the real script rather than starter/ directly: it is the path that
-  # actually runs, and starter/ alone cannot be installed (its package.json still
-  # holds {{SLUG}} placeholders until new-project substitutes them).
-  if ./scripts/new-project ci-smoke --name "CI Smoke" --blurb "Throwaway." \
-       --skip-github --yes --dir "$tmp/ci-smoke" >"$tmp/log" 2>&1; then
-    ok "new-project scaffolds, installs, tests and builds"
-
-    # The shared rules (rules/git-and-pr.md) require every project repo to carry the gate. The scaffold
-    # is where new repos inherit it, so assert it arrives — and run it, since a
-    # gate that ships broken is worse than none.
-    for want in .github/workflows/pr-checks.yml scripts/check; do
-      [[ -f "$tmp/ci-smoke/$want" ]] && ok "scaffold carries $want" \
-        || bad "scaffold is missing $want (the shared rules require it)"
-    done
-    if [[ -x "$tmp/ci-smoke/scripts/check" ]]; then
-      if (cd "$tmp/ci-smoke" && ./scripts/check) >"$tmp/inner" 2>&1; then
-        ok "the scaffolded project's own gate passes"
-      else
-        bad "the scaffolded project's gate fails — last 20 lines:"
-        tail -20 "$tmp/inner" | sed 's/^/      /'
-      fi
-    else
-      bad "scaffold's scripts/check is not executable"
-    fi
-  else
-    bad "new-project failed — last 30 lines:"
-    tail -30 "$tmp/log" | sed 's/^/      /'
-  fi
-fi
 
 # --------------------------------------------------------------------- done --
 

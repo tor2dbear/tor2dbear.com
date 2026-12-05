@@ -44,17 +44,3 @@ jobs:
         with:
           node-version: 22
       - run: ./scripts/check
-
-  starter:
-    name: Starter scaffolds and builds
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      # starter/ is a template nobody runs until someone creates a project, so it
-      # rots silently as dependencies drift. new-project verifies it at run time,
-      # which is too late — you find out halfway through bootstrapping a repo.
-      # --skip-github keeps the whole run local: no repo, no deploy, no PRs.
-      - run: ./scripts/check --starter
