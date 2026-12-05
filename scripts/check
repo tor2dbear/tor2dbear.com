@@ -190,12 +190,12 @@ if $WITH_STARTER; then
        --skip-github --yes --dir "$tmp/ci-smoke" >"$tmp/log" 2>&1; then
     ok "new-project scaffolds, installs, tests and builds"
 
-    # CONVENTIONS.md requires every project repo to carry the gate. The scaffold
+    # The shared rules (rules/git-and-pr.md) require every project repo to carry the gate. The scaffold
     # is where new repos inherit it, so assert it arrives — and run it, since a
     # gate that ships broken is worse than none.
     for want in .github/workflows/pr-checks.yml scripts/check; do
       [[ -f "$tmp/ci-smoke/$want" ]] && ok "scaffold carries $want" \
-        || bad "scaffold is missing $want (CONVENTIONS requires it)"
+        || bad "scaffold is missing $want (the shared rules require it)"
     done
     if [[ -x "$tmp/ci-smoke/scripts/check" ]]; then
       if (cd "$tmp/ci-smoke" && ./scripts/check) >"$tmp/inner" 2>&1; then

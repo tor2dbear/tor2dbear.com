@@ -7,8 +7,9 @@ Two jobs:
 1. **Front door.** `tor2dbear.com` lists every project and links to its subdomain, so the
    bare apex is a real page — not a 404. The polished portfolio lives at
    [tor-bjorn.com](https://www.tor-bjorn.com); this is where the things actually run.
-2. **Rule book.** [`CONVENTIONS.md`](CONVENTIONS.md) is the single source of truth for the
-   shared setup across repos — domains, hosting patterns, the deploy flow, roadmap.
+2. **Starting projects.** `scripts/new-project` and `starter/` scaffold and register a new
+   project. The rules every repo follows live in [tor2dbear/shared](https://github.com/tor2dbear/shared)
+   (vendored here in `.shared/`); [`CONVENTIONS.md`](CONVENTIONS.md) maps where its old sections went.
 
 ## Layout
 
@@ -18,7 +19,9 @@ styles.css          theme-aware, no external assets
 projects.json       the project list — one source of truth for the cards
 wrangler.jsonc      Cloudflare static-assets Worker config for the apex
 .assetsignore       keeps docs/config out of the served bundle
-CONVENTIONS.md      the multirepo rules
+CONVENTIONS.md      where the multirepo rules went (tor2dbear/shared)
+AGENTS.md           notes for agents working here
+.shared/            the vendored shared rules — never edited by hand
 scripts/new-project bootstraps a whole new project in one command
 starter/            the template new projects are scaffolded from
 ```
@@ -63,4 +66,4 @@ the roadmap pucks and the shell scripts. `./scripts/check --starter` additionall
 scaffolds a throwaway project through `new-project` and builds it.
 
 Follows the fleet flow: branch → preview → PR → merge to `main` → production. See
-[`CONVENTIONS.md`](CONVENTIONS.md#the-deploy-flow-both-patterns).
+[`rules/cloudflare.md`](.shared/rules/cloudflare.md) → The deploy flow.

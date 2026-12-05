@@ -6,7 +6,7 @@
 #
 # Two jobs: keep the roadmap pucks harvestable, and keep the project building.
 # A malformed puck fails in tor2dbear/roadmap's gate rather than here, so it has
-# to be caught at the source. See the workshop's CONVENTIONS.md → "The merge gate".
+# to be caught at the source. See tor2dbear/shared → rules/git-and-pr.md → "The merge gate".
 
 set -euo pipefail
 cd -- "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"

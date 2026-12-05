@@ -4,7 +4,7 @@
 #
 #   ./scripts/new-project <slug> [options]
 #
-# Collapses the manual checklist at the bottom of CONVENTIONS.md into one
+# Collapses the new-project checklist (tor2dbear/shared → rules/new-project.md) into one
 # command: scaffold from starter/, create the GitHub repo, and register the
 # project on the workshop front page and the roadmap board.
 #
@@ -97,7 +97,7 @@ Options:
   -h, --help          This.
 
 The script does not deploy — it prints the Cloudflare "Import a repository"
-settings to finish with, which also wires up builds on push. See CONVENTIONS.md.
+settings to finish with, which also wires up builds on push. See tor2dbear/shared → rules/cloudflare.md.
 
 Examples:
   ./scripts/new-project weft --name "Weft" --blurb "A loom for CSS grid."
@@ -134,7 +134,7 @@ done
 [[ -n "$SLUG" ]] || { usage >&2; exit 1; }
 
 [[ "$SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] \
-  || die "Slug must be lowercase and hyphenated (got '$SLUG'). CONVENTIONS.md: 'meta-matic', not 'MetaMatic'."
+  || die "Slug must be lowercase and hyphenated (got '$SLUG'). See rules/cloudflare.md: 'meta-matic', not 'MetaMatic'."
 
 # Not `readonly` — it is re-exported as a command prefix during substitution.
 DATE="$(date +%F)"

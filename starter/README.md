@@ -4,7 +4,7 @@
 
 Lives at [{{SLUG}}.tor2dbear.com](https://{{SLUG}}.tor2dbear.com). Part of the
 [tor2dbear workshop](https://tor2dbear.com) — the shared rules are in
-[`CONVENTIONS.md`](https://github.com/tor2dbear/tor2dbear.com/blob/main/CONVENTIONS.md).
+[tor2dbear/shared](https://github.com/tor2dbear/shared).
 
 ## Run it
 
