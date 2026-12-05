@@ -8,6 +8,9 @@ package.json
 package-lock.json
 README.md
 CONVENTIONS.md
+AGENTS.md
+CLAUDE.md
+.shared
 roadmap
 scripts
 starter

@@ -8,8 +8,9 @@ name: PR checks
 #
 # Deploys and preview URLs are NOT this workflow's job: the Worker is connected
 # to this repo through Workers Builds, which already deploys main and gives every
-# branch a preview URL with a sticky PR comment. See CONVENTIONS.md — the
-# Actions-driven deploy is an exception for repos that build their content in CI.
+# branch a preview URL with a sticky PR comment. See .shared/rules/cloudflare.md — deploying
+# from Actions is the exception, for repos that build their content in CI or want their own
+# preview and release steps.
 #
 # No secrets are used, so this runs on fork PRs too.
 
@@ -27,6 +28,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The shared part of the gate (tor2dbear/shared): .shared/ untouched and kept out of what is
+  # served. No changelog here (AGENTS.md → Local deviations).
+  fleet:
+    uses: tor2dbear/shared/.github/workflows/fleet-checks.yml@v1
+    with:
+      changelog: false
+
   checks:
     name: Data + scripts
     runs-on: ubuntu-latest
