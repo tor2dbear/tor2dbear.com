@@ -48,6 +48,14 @@
       "blurb": "Device frames as one web component — a phone and a window around a screenshot or a live page.",
       "color": "#6b7a8f",
       "stack": "Web component · Playwright · Cloudflare Worker"
+    },
+    {
+      "name": "Bombjakten",
+      "url": "https://bombjakten.tor2dbear.com",
+      "repo": "https://github.com/tor2dbear/bombjakten",
+      "blurb": "A pencil-drawn game: catch twenty bombs and three barrels before the fuse runs out.",
+      "color": "#d8604c",
+      "stack": "Canvas · Vite · Cloudflare Worker (static assets)"
     }
   ],
   "links": {
