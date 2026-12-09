@@ -19,6 +19,10 @@ Two jobs:
 index.html          the front page (no build step)
 styles.css          theme-aware, no external assets
 projects.json       the project list — one source of truth for the cards
+favicon.svg         the bear mark (theme-aware); also the eyebrow on the page
+og.png              social preview; apple-touch-icon.png — both rendered by scripts/og/
+robots.txt          allows everything, points at the sitemap
+sitemap.xml         the one URL this site has
 wrangler.jsonc      Cloudflare static-assets Worker config for the apex
 .assetsignore       keeps docs/config out of the served bundle
 CONVENTIONS.md      where the multirepo rules went (tor2dbear/shared)
@@ -42,6 +46,13 @@ it to `projects.json`. See `rules/new-project.md` there.
 Edit `projects.json` — add an object under `projects` (name, url, repo, blurb, color,
 stack). The page reads it at runtime; no rebuild needed. (For a *new* project,
 `new-project` does this for you.)
+
+## Search and sharing
+
+The page carries a canonical URL, Open Graph tags and JSON-LD (a `WebSite` and a `Person`
+with `sameAs` to the portfolio and GitHub), so "tor2dbear" has a page to resolve to.
+`og.png` and `apple-touch-icon.png` are committed images: after changing
+`scripts/og/card.html` or `favicon.svg`, re-render them with `node scripts/og/render.cjs`.
 
 ## Develop & deploy
 

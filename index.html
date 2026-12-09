@@ -3,32 +3,87 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>tor2dbear — workshop</title>
+    <title>tor2dbear — Torbjörn Hedberg's workshop</title>
     <meta
       name="description"
-      content="The workshop domain for Torbjörn Hedberg — where the projects actually run. Portfolio lives at tor-bjorn.com."
+      content="tor2dbear is the workshop of Torbjörn Hedberg, a multidisciplinary designer: small web tools you can use right now — a browser terminal, an RSS reader, a roadmap board, a drawing machine and more."
     />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BB%3C/text%3E%3C/svg%3E" />
+    <meta name="author" content="Torbjörn Hedberg" />
+    <link rel="canonical" href="https://tor2dbear.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tor2dbear" />
+    <meta property="og:url" content="https://tor2dbear.com/" />
+    <meta property="og:title" content="tor2dbear — the workshop" />
+    <meta
+      property="og:description"
+      content="Where Torbjörn Hedberg's projects actually run. Press the keys yourself."
+    />
+    <meta property="og:image" content="https://tor2dbear.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The bear mark and the words &quot;The workshop.&quot;, above the names of the projects" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="projects.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+
+    <!-- Who this is, for search engines: ties the name "tor2dbear" to the person and
+         to the profiles that already rank, so the query has somewhere to land. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://tor2dbear.com/#website",
+            "url": "https://tor2dbear.com/",
+            "name": "tor2dbear",
+            "description": "The workshop of Torbjörn Hedberg — small web tools that actually run.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://tor2dbear.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://tor2dbear.com/#person",
+            "name": "Torbjörn Hedberg",
+            "alternateName": "tor2dbear",
+            "jobTitle": "Multidisciplinary designer",
+            "url": "https://www.tor-bjorn.com",
+            "sameAs": ["https://www.tor-bjorn.com", "https://github.com/tor2dbear"]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <main class="wrap">
       <header class="masthead">
-        <p class="eyebrow">tor2dbear.com</p>
+        <p class="eyebrow">
+          <img class="eyebrow__mark" src="favicon.svg" alt="" width="20" height="20" />
+          tor2dbear
+        </p>
         <h1>The workshop.</h1>
         <p class="lede">
-          This is where the things actually run. The polished story lives on the
-          <a href="https://www.tor-bjorn.com">portfolio</a>; here you can press
-          the keys yourself. Each project has its own subdomain.
+          Where Torbjörn Hedberg's projects actually run. The polished story lives on the
+          <a href="https://www.tor-bjorn.com">portfolio</a>; here you can press the keys
+          yourself. Each project has its own subdomain and its source in the open.
         </p>
       </header>
 
-      <section aria-label="Projects">
-        <ul class="grid" id="projects"></ul>
+      <section class="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">
+          Projects <span class="section-title__count" id="projects-count" aria-hidden="true"></span>
+        </h2>
+        <ul class="grid" id="projects" aria-busy="true"></ul>
       </section>
 
       <footer class="footer">
-        <nav>
+        <nav aria-label="Elsewhere">
           <a href="https://www.tor-bjorn.com">Portfolio ↗</a>
           <a href="https://github.com/tor2dbear">GitHub ↗</a>
           <a href="mailto:hi@tor-bjorn.com">hi@tor-bjorn.com</a>
@@ -44,29 +99,53 @@
       // The card is one big link to the project, with a second link to the repo
       // in its foot. Nested anchors are illegal, so card__main is a sibling that
       // covers the card through a stretched ::after, and the foot sits above it.
+      //
+      // Text goes in through textContent, not innerHTML: projects.json is ours, but
+      // a blurb with a "<" or "&" in it should read as written, not as markup.
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      };
+      const host = (url) => {
+        try { return new URL(url).host; } catch { return url; }
+      };
+      const list = document.getElementById("projects");
+
       fetch("projects.json")
-        .then((r) => r.json())
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
         .then((data) => {
-          const list = document.getElementById("projects");
-          for (const p of data.projects) {
-            const li = document.createElement("li");
-            li.className = "card";
-            li.innerHTML = `
-              <a class="card__main" href="${p.url}">
-                <h2 class="card__name">${p.name}</h2>
-                <p class="card__blurb">${p.blurb}</p>
-              </a>
-              <div class="card__foot">
-                <p class="card__stack">${p.stack}</p>
-                <a class="card__repo" href="${p.repo}" aria-label="${p.name} source on GitHub">source ↗</a>
-              </div>`;
-            list.appendChild(li);
-          }
+          const frag = document.createDocumentFragment();
+          data.projects.forEach((p, i) => {
+            const li = el("li", "card");
+            li.style.setProperty("--i", i);
+
+            const main = el("a", "card__main");
+            main.href = p.url;
+            const head = el("div", "card__head");
+            head.append(el("h3", "card__name", p.name), el("span", "card__host", host(p.url)));
+            main.append(head, el("p", "card__blurb", p.blurb));
+
+            const foot = el("div", "card__foot");
+            const repo = el("a", "card__repo", "source ↗");
+            repo.href = p.repo;
+            repo.setAttribute("aria-label", `${p.name} source on GitHub`);
+            foot.append(el("p", "card__stack", p.stack), repo);
+
+            li.append(main, foot);
+            frag.append(li);
+          });
+          list.replaceChildren(frag);
+          document.getElementById("projects-count").textContent = data.projects.length;
         })
         .catch(() => {
-          document.getElementById("projects").innerHTML =
-            '<li class="card card--empty">Projects list unavailable.</li>';
-        });
+          list.replaceChildren(el("li", "card card--empty", "Projects list unavailable."));
+        })
+        .finally(() => list.removeAttribute("aria-busy"));
     </script>
   </body>
 </html>
