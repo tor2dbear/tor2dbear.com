@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #1a1a1a; } .fg { fill: #f6f5f2; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #f2f1ee; } .fg { fill: #0e0e10; } }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <circle class="fg" cx="20" cy="22" r="7"/>
+  <circle class="fg" cx="44" cy="22" r="7"/>
+  <circle class="fg" cx="32" cy="36" r="16"/>
+  <circle class="bg" cx="26" cy="33" r="2.2"/>
+  <circle class="bg" cx="38" cy="33" r="2.2"/>
+  <ellipse class="bg" cx="32" cy="41" rx="4" ry="3"/>
+</svg>

@@ -26,7 +26,8 @@ checks. What it guards, because nothing else would notice:
 
 ## What is served
 
-The repo root minus `.assetsignore`: the front page, `projects.json` and their assets. A new
+The repo root minus `.assetsignore`: the front page, `projects.json` and their assets
+(`favicon.svg`, `og.png`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`). A new
 top-level file or folder that is not part of the site goes into `.assetsignore`.
 
 ## Local deviations
