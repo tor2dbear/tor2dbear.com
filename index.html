@@ -112,6 +112,9 @@
         try { return new URL(url).host; } catch { return url; }
       };
       const list = document.getElementById("projects");
+      // A to Ö, whatever order projects.json has them in (new-project appends): Swedish
+      // collation, so Méta-Matic sorts under M and a lowercase name among the rest.
+      const byName = new Intl.Collator("sv", { sensitivity: "base" }).compare;
 
       fetch("projects.json")
         .then((r) => {
@@ -120,7 +123,7 @@
         })
         .then((data) => {
           const frag = document.createDocumentFragment();
-          data.projects.forEach((p, i) => {
+          [...data.projects].sort((a, b) => byName(a.name, b.name)).forEach((p, i) => {
             const li = el("li", "card");
             li.style.setProperty("--i", i);
 
